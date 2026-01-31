@@ -1,0 +1,25 @@
+[package]
+name = "dora-studio-shell"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "dora-studio"
+path = "./src/main.rs"
+
+[dependencies]
+makepad-widgets = { workspace = true }
+dora-studio-widgets = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+
+# App dependencies
+app-manager = { path = "../apps/app-manager" }
+ai-assistant = { path = "../apps/ai-assistant" }
+dataflow-manager = { path = "../apps/dataflow-manager" }
+log-viewer = { path = "../apps/log-viewer" }
+yaml-editor = { path = "../apps/yaml-editor" }
+telemetry-dashboard = { path = "../apps/telemetry-dashboard" }

@@ -1,24 +1,14 @@
-# Dora Studio - Workspace Configuration
-#
-# 100% Rust Implementation - No C/C++ Dependencies
-#
-# NOTE: This is a scaffolding file for the planned workspace structure.
-# Workspace members will be created during implementation phases.
-# See PRD.md for the full project structure and development phases.
-
 [workspace]
 resolver = "2"
 members = [
-    # Core components (Phase 1)
-    # "dora-studio-shell",      # Binary: Main application
-    # "dora-studio-widgets",    # Library: Shared UI components
-    # "dora-studio-client",     # Library: Dora API client + storage
-
-    # Mini-apps (Phases 1-4)
-    # "apps/dataflow-manager",  # App: Dataflow lifecycle management
-    # "apps/yaml-editor",       # App: YAML editor + graph visualization
-    # "apps/log-viewer",        # App: Log streaming and filtering
-    # "apps/telemetry-dashboard", # App: Metrics, traces, topics
+    "dora-studio-shell",
+    "dora-studio-widgets",
+    "apps/app-manager",
+    "apps/ai-assistant",
+    "apps/dataflow-manager",
+    "apps/log-viewer",
+    "apps/yaml-editor",
+    "apps/telemetry-dashboard",
 ]
 
 [workspace.package]
@@ -28,45 +18,25 @@ license = "Apache-2.0"
 repository = "https://github.com/mofa-org/dora-studio"
 
 [workspace.dependencies]
-# UI Framework (pure Rust)
+# UI Framework
 makepad-widgets = { git = "https://github.com/makepad/makepad", branch = "rik" }
 
-# Makepad Components (pure Rust) - for dataflow visualization and dashboards
-makepad-flow = { git = "https://github.com/mofa-org/makepad-flow" }    # FlowCanvas for dataflow graphs
-makepad-chart = { git = "https://github.com/mofa-org/makepad-chart" }  # Charts (Line, Bar, Pie, etc.)
+# Async Runtime
+# tokio = { version = "1", features = ["full"] }
 
-# Async Runtime (pure Rust)
-tokio = { version = "1", features = ["full"] }
-
-# Serialization (pure Rust)
+# Serialization
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-serde_yaml = "0.9"
 
-# Storage - Pure Rust (NO DuckDB - it has C++ core)
-# Using Apache Arrow ecosystem instead:
-datafusion = "44"          # SQL query engine (pure Rust)
-arrow = "53"               # Columnar memory format (pure Rust)
-parquet = "53"             # Columnar file storage (pure Rust)
-
-# gRPC (for OTLP receiver) - pure Rust
-# tonic = "0.10"
-# opentelemetry-proto = "0.4"
-
-# Dora Integration
-# dora-core = "0.4"
-# dora-node-api = "0.3"
-
-# Utilities (all pure Rust)
-uuid = { version = "1", features = ["v4", "serde"] }
-thiserror = "1"
-anyhow = "1"
-tracing = "0.1"
-tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+# Time
 chrono = { version = "0.4", features = ["serde"] }
 
-# AI Agent Layer (pure Rust)
-# anthropic-sdk-rust = "0.1"     # Claude API client (primary)
-# async-openai = "0.20"          # OpenAI fallback
-# ollama-rs = "0.2"              # Local LLM support (Ollama)
-async-trait = "0.1"              # Async trait support for LlmClient
+# Error handling
+thiserror = "1"
+anyhow = "1"
+
+# Directory handling
+dirs = "5"
+
+# Internal crates
+dora-studio-widgets = { path = "dora-studio-widgets" }
